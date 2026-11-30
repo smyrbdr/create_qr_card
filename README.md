@@ -14,13 +14,6 @@ Kişi kartı (vCard), bağlantı/metin veya Wi-Fi bilgisi için iki renkli, ince
 - "QR yüzü: Altta" seçiliyse kod tablaya bakan yüzde basılır; renk değişimi sadece ilk iki katmanda olur.
 - Modül boyu 1 mm ve üstü önerilir.
 
-## GitHub Pages'te yayınlama
-
-1. Bu klasördeki dosyaları bir depoya yükleyin (`index.html` kökte olmalı).
-2. Settings → Pages → Branch: `main`, klasör: `/ (root)` → Save.
-3. Birkaç dakika sonra `https://<kullanıcı-adı>.github.io/<depo-adı>/` adresinden açılır.
-
-Sayfa ES modülleri kullandığı için dosyaya çift tıklayarak değil, bir sunucu üzerinden açılmalıdır (GitHub Pages ya da yerelde `python -m http.server`).
 
 ## Kullanılan kütüphaneler
 
