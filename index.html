@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Kart – 3B baskı dosyası</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #f4f2ee; --panel: #fff; --ink: #1d1d1b; --muted: #6b6a66; --line: #e2dfd8;
+    --accent: #1f5f8b; --ok: #2e7d4f; --warn: #b7791f; --bad: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { padding: 28px 24px 8px; max-width: 1080px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); }
+  main { max-width: 1080px; margin: 0 auto; padding: 16px 24px 48px; display: grid; grid-template-columns: 1fr 380px; gap: 20px; align-items: start; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 6px; margin-bottom: 16px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tabs button, .presets button { border: 1px solid var(--line); background: #faf9f7; padding: 7px 12px; border-radius: 8px; cursor: pointer; font: inherit; color: var(--ink); }
+  .tabs button.on, .presets button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .grid .full { grid-column: 1 / -1; }
+  label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  input, select, textarea { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; color: var(--ink); background: #fff; }
+  textarea { min-height: 80px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid color-mix(in srgb, var(--accent) 35%, transparent); border-color: var(--accent); }
+  .check { display: flex; align-items: center; gap: 8px; }
+  .check input { width: auto; margin: 0; }
+  .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .hidden { display: none !important; }
+  .side { position: sticky; top: 16px; }
+  canvas { width: 100%; height: auto; display: block; background: repeating-conic-gradient(#eeece7 0 25%, #f7f6f3 0 50%) 0 0 / 16px 16px; border-radius: 10px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+  .stat { background: #faf9f7; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .stat b { display: block; font-size: 17px; }
+  .stat span { font-size: 12px; color: var(--muted); }
+  .msg { font-size: 13px; padding: 8px 10px; border-radius: 8px; margin-bottom: 12px; }
+  .msg.ok { background: #e8f3ec; color: var(--ok); }
+  .msg.warn { background: #fbf1e1; color: var(--warn); }
+  .msg.bad { background: #fbe9e7; color: var(--bad); }
+  .dl { display: grid; gap: 8px; margin-bottom: 12px; }
+  .dl button { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font: inherit; cursor: pointer; text-align: left; }
+  .dl button.primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .dl button:disabled { opacity: .5; cursor: wait; }
+  details { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  details pre { white-space: pre-wrap; word-break: break-all; background: #faf9f7; border: 1px solid var(--line); border-radius: 8px; padding: 8px; color: var(--ink); }
+  .tips { font-size: 13px; color: var(--muted); padding-left: 18px; margin: 0 0 12px; }
+  .tips li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>QR Kart</h1>
+  <p>Kişi kartı, bağlantı ya da Wi-Fi için iki renkli, ince 3B baskı dosyası (3MF / STL).</p>
+</header>
+
+<main>
+  <div>
+    <section>
+      <h2>İçerik</h2>
+      <div class="tabs" id="modes">
+        <button data-mode="vcard" class="on">Kişi kartı</button>
+        <button data-mode="text">Bağlantı / metin</button>
+        <button data-mode="wifi">Wi-Fi</button>
+      </div>
+
+      <div data-for="vcard" class="grid">
+        <label>Ad<input id="ad" autocomplete="off"></label>
+        <label>Soyad<input id="soyad" autocomplete="off"></label>
+        <label>Ünvan<input id="unvan" placeholder="Dr. Öğr. Üyesi"></label>
+        <label>Görev<input id="gorev" placeholder="Bölüm Başkanı"></label>
+        <label>Kurum<input id="kurum"></label>
+        <label>Birim<input id="birim" placeholder="isteğe bağlı"></label>
+        <label>Cep telefonu<input id="cep" type="tel" placeholder="+90 5xx xxx xx xx"></label>
+        <label>İş telefonu<input id="istel" type="tel"></label>
+        <label>E-posta<input id="eposta" type="email"></label>
+        <label>Web<input id="web" type="url" placeholder="https://"></label>
+      </div>
+
+      <div data-for="text" class="hidden">
+        <label>Bağlantı veya metin<textarea id="text" placeholder="https://..."></textarea></label>
+      </div>
+
+      <div data-for="wifi" class="grid hidden">
+        <label>Ağ adı (SSID)<input id="ssid"></label>
+        <label>Şifre<input id="wifiPass"></label>
+        <label>Güvenlik
+          <select id="wifiAuth"><option value="WPA">WPA/WPA2/WPA3</option><option value="WEP">WEP</option><option value="nopass">Şifresiz</option></select>
+        </label>
+        <label class="check" style="margin-top:22px"><input type="checkbox" id="wifiHidden"> Gizli ağ</label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Kart</h2>
+      <div class="presets" id="presets">
+        <button data-w="54" data-h="54">Kare 54 mm</button>
+        <button data-w="60" data-h="60">Kare 60 mm</button>
+        <button data-w="85.6" data-h="54">Kartvizit 85,6×54</button>
+        <button data-w="40" data-h="40">Anahtarlık 40 mm</button>
+      </div>
+      <div class="grid">
+        <label>Genişlik (mm)<input id="width" type="number" step="0.1" min="20" value="60"></label>
+        <label>Yükseklik (mm)<input id="height" type="number" step="0.1" min="20" value="60"></label>
+        <label>Köşe yarıçapı (mm)<input id="radius" type="number" step="0.5" min="0" value="4"></label>
+        <label>Toplam kalınlık (mm)<input id="thickness" type="number" step="0.2" min="0.6" value="1.0"></label>
+        <label>QR katmanı (mm)<input id="qrDepth" type="number" step="0.2" min="0.2" value="0.4"></label>
+        <label>Kenar boşluğu (modül)<input id="quiet" type="number" step="1" min="1" max="8" value="3"></label>
+        <label>Hata düzeltme
+          <select id="ecl"><option value="L">L – en küçük kod</option><option value="M">M</option><option value="Q">Q</option><option value="H">H – en dayanıklı</option></select>
+        </label>
+        <label>QR yüzü
+          <select id="face"><option value="bottom">Altta (tablaya bakar)</option><option value="top">Üstte</option></select>
+        </label>
+        <label class="full">Dosya adı<input id="fname" placeholder="qr_kart"></label>
+      </div>
+    </section>
+  </div>
+
+  <aside class="side">
+    <section>
+      <h2>Önizleme</h2>
+      <canvas id="cv" width="760" height="760"></canvas>
+      <div class="stats">
+        <div class="stat"><b id="sMod">–</b><span>modül boyu</span></div>
+        <div class="stat"><b id="sVer">–</b><span>QR sürümü</span></div>
+      </div>
+      <div id="msg" class="msg ok">Hazır.</div>
+      <div class="dl">
+        <button class="primary" id="b3mf">3MF indir (Bambu Studio, iki parça)</button>
+        <button id="bstl">STL indir (beyaz + siyah)</button>
+        <button id="bpng">PNG indir (kâğıt baskı)</button>
+      </div>
+      <ul class="tips">
+        <li>3MF'yi açınca "tek nesne" sorusuna evet deyin; parçalara beyaz ve siyah filamenti atayın.</li>
+        <li>Katman 0,2 mm, ilk katman 0,2 mm.</li>
+        <li>Modül boyu 1 mm ve üstü en güvenlisi; küçükse kartı büyütün ya da bilgi azaltın.</li>
+      </ul>
+      <details><summary>Kodlanan veri</summary><pre id="payload"></pre></details>
+    </section>
+  </aside>
+</main>
+
+<script type="module">
+import Module from "./lib/manifold.js";
+import qrcode from "./lib/qrcode.mjs";
+import { buildPayload, makeMatrix, layout, buildCard, toSTL, to3MF } from "./core.js";
+
+const $ = (id) => document.getElementById(id);
+const fields = ["ad","soyad","unvan","gorev","kurum","birim","cep","istel","eposta","web","text","ssid","wifiPass","wifiAuth","wifiHidden",
+                "width","height","radius","thickness","qrDepth","quiet","ecl","face","fname"];
+let mode = "vcard", current = null, M = null;
+
+// Son girilenleri bu tarayıcıda hatırla
+try {
+  const saved = JSON.parse(localStorage.getItem("qrkart") || "{}");
+  if (saved.mode) mode = saved.mode;
+  for (const k of fields) if (k in (saved.f || {})) {
+    const el = $(k); el.type === "checkbox" ? el.checked = saved.f[k] : el.value = saved.f[k];
+  }
+} catch {}
+
+function read() {
+  const f = {};
+  for (const k of fields) { const el = $(k); f[k] = el.type === "checkbox" ? el.checked : el.value; }
+  return f;
+}
+function opts(f) {
+  return { width: +f.width, height: +f.height, radius: +f.radius, thickness: +f.thickness,
+           qrDepth: Math.min(+f.qrDepth, +f.thickness - 0.2), quiet: +f.quiet, face: f.face };
+}
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll("#modes button").forEach((b) => b.classList.toggle("on", b.dataset.mode === m));
+  document.querySelectorAll("[data-for]").forEach((d) => d.classList.toggle("hidden", d.dataset.for !== m));
+  update();
+}
+function note(cls, txt) { const el = $("msg"); el.className = "msg " + cls; el.textContent = txt; }
+
+function draw(matrix, o) {
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  const pad = 20, s = (cv.width - 2 * pad) / Math.max(o.width, o.height);
+  const W = o.width * s, H = o.height * s, ox = (cv.width - W) / 2, oy = (cv.height - H) / 2;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,.18)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.roundRect(ox, oy, W, H, Math.min(o.radius, o.width / 2, o.height / 2) * s); ctx.fill();
+  ctx.restore();
+  const n = matrix.length, L = layout(n, o);
+  ctx.fillStyle = "#111";
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++)
+    if (matrix[r][c]) ctx.fillRect(ox + (L.x0 + c * L.mod) * s, oy + (L.y0 + r * L.mod) * s, L.mod * s + 0.5, L.mod * s + 0.5);
+}
+
+function update() {
+  const f = read();
+  try { localStorage.setItem("qrkart", JSON.stringify({ mode, f })); } catch {}
+  const text = buildPayload(mode, f);
+  $("payload").textContent = text;
+  const empty = mode === "vcard" ? !(f.ad || f.soyad) : mode === "wifi" ? !f.ssid : !text;
+  if (empty) { current = null; note("warn", mode === "vcard" ? "En az ad veya soyad girin." : "İçerik girin."); toggle(false); return; }
+  const o = opts(f);
+  let q;
+  try { q = makeMatrix(qrcode, text, f.ecl); }
+  catch { current = null; note("bad", "Veri çok uzun; bilgi azaltın veya hata düzeltmeyi düşürün."); toggle(false); return; }
+  const L = layout(q.n, o);
+  current = { f, o, q, text };
+  draw(q.matrix, o);
+  $("sMod").textContent = L.mod.toFixed(2).replace(".", ",") + " mm";
+  $("sVer").textContent = `${q.version} (${q.n}×${q.n})`;
+  if (L.mod >= 1) note("ok", "Modül boyu baskı için uygun.");
+  else if (L.mod >= 0.8) note("warn", "Basılır ama sınırda; kartı biraz büyütmek daha güvenli.");
+  else note("bad", "Modüller çok küçük; kartı büyütün veya bilgi azaltın.");
+  toggle(true);
+}
+function toggle(on) { ["b3mf", "bstl", "bpng"].forEach((id) => $(id).disabled = !on || (id !== "bpng" && !M)); }
+
+function save(data, name, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([data], { type }));
+  a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function baseName() {
+  const f = current.f;
+  const raw = f.fname || (mode === "vcard" ? `qr_kart_${f.ad}_${f.soyad}` : mode === "wifi" ? `qr_wifi_${f.ssid}` : "qr_kart");
+  return raw.toLocaleLowerCase("tr").normalize("NFKD").replace(/ı/g, "i").replace(/[̀-ͯ]/g, "")
+            .replace(/[^a-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "qr_kart";
+}
+function meshes() { return buildCard(M, current.q.matrix, current.o); }
+
+$("b3mf").onclick = () => { const m = meshes(); save(to3MF(m.white, m.black, current.o), baseName() + ".3mf", "model/3mf"); };
+$("bstl").onclick = () => {
+  const m = meshes(), b = baseName();
+  save(toSTL(m.white), b + "_beyaz.stl", "model/stl");
+  setTimeout(() => save(toSTL(m.black), b + "_siyah.stl", "model/stl"), 400);
+};
+$("bpng").onclick = () => {
+  const { q } = current, px = 20, qz = 4, size = (q.n + 2 * qz) * px;
+  const c = document.createElement("canvas"); c.width = c.height = size;
+  const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, size, size); x.fillStyle = "#000";
+  for (let r = 0; r < q.n; r++) for (let k = 0; k < q.n; k++) if (q.matrix[r][k]) x.fillRect((k + qz) * px, (r + qz) * px, px, px);
+  c.toBlob((b) => save(b, baseName() + ".png", "image/png"));
+};
+
+document.querySelectorAll("#modes button").forEach((b) => b.onclick = () => setMode(b.dataset.mode));
+document.querySelectorAll("#presets button").forEach((b) => b.onclick = () => {
+  $("width").value = b.dataset.w; $("height").value = b.dataset.h; update();
+});
+for (const k of fields) $(k).addEventListener("input", update);
+
+setMode(mode);
+note("warn", "Geometri motoru yükleniyor…");
+Module().then((m) => { m.setup(); M = m; update(); })
+        .catch(() => note("bad", "Geometri motoru yüklenemedi; sayfayı yenileyin."));
+</script>
+</body>
+</html>
